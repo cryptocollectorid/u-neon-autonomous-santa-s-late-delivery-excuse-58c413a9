@@ -31,9 +31,19 @@ import os
 ENTRY = "Ho ho — sorry I'm late, kid. Your mum wrote 'leave by the bins' and a fox has claimed custody of this parcel since 3 a.m."
 
 
+def validate(line: str) -> str:
+    """Explicit checks (not asserts, so they survive python -O)."""
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single line")
+    if not line.strip():
+        raise ValueError("entry must not be empty")
+    if len(line) > 140:
+        raise ValueError(f"entry is {len(line)} chars, limit is 140")
+    return line
+
+
 def main() -> None:
-    assert "\n" not in ENTRY, "entry must be a single line"
-    assert len(ENTRY) <= 140, f"entry is {len(ENTRY)} chars, limit is 140"
+    validate(ENTRY)
 
     out_path = "/output/entry.txt"
     try:
